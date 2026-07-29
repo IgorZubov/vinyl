@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinyl Spin Studio — square spinning label generator</title>
+  <meta name="description" content="Design a 1:1 spinning vinyl label and export it as MP4, a looped GIF or self-contained embed HTML." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%230b0b0d'/><circle cx='16' cy='16' r='7' fill='%23e0cfa6'/><circle cx='16' cy='16' r='1.4' fill='%230b0b0d'/></svg>" />
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">Vinyl&nbsp;Spin&nbsp;Studio</span>
+    </div>
+
+    <div class="presets" id="presets" role="group" aria-label="Presets"></div>
+
+    <div class="topbar__actions">
+      <button type="button" class="btn btn--ghost" id="btn-randomize" title="Re-roll studio &amp; technical info">Re-roll info</button>
+      <button type="button" class="btn btn--ghost" id="btn-import">Import JSON</button>
+      <button type="button" class="btn btn--ghost" id="btn-export-json">Save JSON</button>
+      <input type="file" id="file-import" accept="application/json" hidden />
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" aria-label="Design controls">
+      <div class="panel" id="panel"></div>
+    </aside>
+
+    <section class="stage">
+      <div class="stage__frame">
+        <canvas id="canvas" width="1080" height="1080" aria-label="Spinning vinyl preview"></canvas>
+      </div>
+
+      <div class="transport" role="group" aria-label="Transport">
+        <button type="button" class="btn btn--primary" id="btn-play" aria-pressed="false">Spin</button>
+        <button type="button" class="btn" id="btn-cue" title="Stop instantly and return to the top of the revolution">Cue</button>
+        <label class="transport__speed">
+          <span>Speed</span>
+          <select id="rpm-select"></select>
+        </label>
+        <div class="readout" id="readout" aria-live="off">
+          <span data-readout="rpm">0.0 RPM</span>
+          <span data-readout="blur">1 sample</span>
+        </div>
+      </div>
+
+      <div class="exports">
+        <h2 class="exports__title">Export</h2>
+        <div class="exports__grid">
+          <div class="export-card">
+            <h3>MP4 video</h3>
+            <p class="export-card__meta" id="mp4-meta"></p>
+            <div class="export-card__row">
+              <label>Size<select id="mp4-size"></select></label>
+              <label>FPS<select id="mp4-fps"></select></label>
+              <label>Seconds<input type="number" id="mp4-duration" min="1" max="60" step="1" /></label>
+            </div>
+            <button type="button" class="btn btn--primary" id="btn-mp4">Export MP4</button>
+          </div>
+
+          <div class="export-card">
+            <h3>Looped GIF</h3>
+            <p class="export-card__meta" id="gif-meta"></p>
+            <div class="export-card__row">
+              <label>Size<select id="gif-size"></select></label>
+              <label>FPS<select id="gif-fps"></select></label>
+              <label>Turns<input type="number" id="gif-revolutions" min="1" max="4" step="1" /></label>
+            </div>
+            <button type="button" class="btn btn--primary" id="btn-gif">Export GIF</button>
+          </div>
+
+          <div class="export-card">
+            <h3>Embed HTML</h3>
+            <p class="export-card__meta">Self-contained player, no CDN, no build step.</p>
+            <div class="export-card__row">
+              <label>Size<input type="number" id="embed-size" min="120" max="2048" step="20" /></label>
+              <label class="export-card__check"><input type="checkbox" id="embed-autoplay" /> Autoplay</label>
+              <label class="export-card__check"><input type="checkbox" id="embed-controls" /> Click to toggle</label>
+            </div>
+            <div class="export-card__row">
+              <button type="button" class="btn" id="btn-embed-copy">Copy HTML</button>
+              <button type="button" class="btn" id="btn-embed-iframe">Copy &lt;iframe&gt;</button>
+              <button type="button" class="btn btn--primary" id="btn-embed-download">Download</button>
+            </div>
+          </div>
+
+          <div class="export-card">
+            <h3>Still frame</h3>
+            <p class="export-card__meta">Cued, unblurred, fully readable — saved at the MP4 size.</p>
+            <button type="button" class="btn btn--primary" id="btn-png">Export PNG</button>
+          </div>
+        </div>
+
+        <div class="progress" id="progress" hidden>
+          <div class="progress__bar"><span id="progress-fill"></span></div>
+          <span class="progress__label" id="progress-label"></span>
+          <button type="button" class="btn btn--ghost btn--small" id="btn-cancel">Cancel</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

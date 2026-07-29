@@ -1,0 +1,38 @@
+{
+  "name": "vinyl-spin-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Design a spinning vinyl record label in the browser and export it as MP4, a looped GIF, or self-contained embed HTML.",
+  "license": "MIT",
+  "keywords": [
+    "vinyl",
+    "record",
+    "turntable",
+    "canvas",
+    "animation",
+    "motion-blur",
+    "mp4",
+    "gif",
+    "gif-encoder",
+    "mp4-muxer",
+    "webcodecs",
+    "music",
+    "album-art",
+    "generator",
+    "vanilla-js",
+    "no-dependencies"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "vite": "^7.1.5",
+    "vitest": "^3.2.4"
+  }
+}
