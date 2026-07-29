@@ -1,5 +1,7 @@
 # Vinyl Spin Studio
 
+**[Try it live →](https://igorzubov.github.io/vinyl/)**
+
 Design a spinning vinyl record label in the browser and export it as **MP4**, a
 **seamlessly looped GIF**, or **self-contained embed HTML**.
 
